@@ -1,0 +1,17 @@
+syntax = "proto3";
+package kkchain.kkchain.v1;
+
+import "amino/amino.proto";
+import "gogoproto/gogo.proto";
+import "kkchain/kkchain/v1/params.proto";
+
+option go_package = "kkchain/x/kkchain/types";
+
+// GenesisState defines the kkchain module's genesis state.
+message GenesisState {
+  // params defines all the parameters of the module.
+  Params params = 1 [
+    (gogoproto.nullable) = false,
+    (amino.dont_omitempty) = true
+  ];
+}
