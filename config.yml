@@ -1,27 +1,43 @@
+# 配置文件版本号（Ignite 自己的配置格式版本，不是链的版本）
 version: 1
+
+# 链类型 / 校验模式：sovereign = 主权链（独立 L1 公链）
 validation: sovereign
-default_denom: stake
+
+# 链上默认代币：kkcoin，也是最小单位的名字
+default_denom: kkcoin
+
+# 初始账户列表（创世时就存在的账户和余额）
 accounts: 
+ # 本地 key 的名字
 - name: alice
   coins:
-  - 20000token
-  - 200000000stake
+  # 给 alice 的初始余额：200000000 个 kkcoin
+  - 200000000kkcoin
 - name: bob
   coins:
-  - 10000token
-  - 100000000stake
+  # bob 初始余额 100000000 kkcoin
+  - 100000000kkcoin
+- name: lillian
+  coins:
+  # lillian 初始余额 100000000 kkcoin
+  - 100000000kkcoin
 client:
   openapi:
+  # 自动生成的 OpenAPI 接口文档存放路径（给前端/工具用）
     path: docs/static/openapi.json
+
+# 水龙头（测试链发币工具）的配置
 faucet:
+# 用bob账户当“水龙头账号”
   name: bob
   coins:
-  - 5token
-  - 100000stake
+  # 每次从 faucet 领到的默认数量：100000 kkcoin（最小单位）
+  - 100000kkcoin
+
+# 创世验证人配置
 validators:
+# 哪个账户作为验证人，这里是 alice
 - name: alice
-  bonded: 100000000stake
-- name: validator1
-  bonded: 200000000stake
-- name: validator2
-  bonded: 100000000stake
+# 把多少 kkcoin 质押成验证人权益（自抵押）
+  bonded: 100000000kkcoin
